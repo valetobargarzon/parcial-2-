@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sales-service
+
+  r2dbc:
+    url: r2dbc:mariadb://127.0.0.1:3306/sales_db
+    username: root
+    password: ""  # si root tiene clave, ponla aquí sin comillas
+
+logging:
+  level:
+    org.springframework.r2dbc: INFO
+    io.r2dbc.pool: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+

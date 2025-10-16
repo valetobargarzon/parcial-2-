@@ -1,0 +1,25 @@
+server:
+  port: 8084   # por ejemplo
+  server:
+    error:
+      include-message: always
+      include-binding-errors: always
+
+
+
+spring:
+  r2dbc:
+    url: r2dbc:mariadb://127.0.0.1:3306/order_db
+    username: root
+    password: ""   # si root no tiene clave, deja vacío SIN comillas
+logging:
+  level:
+    org.springframework.r2dbc: INFO
+    io.r2dbc.pool: INFO
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+

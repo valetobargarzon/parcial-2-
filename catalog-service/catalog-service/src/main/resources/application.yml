@@ -1,0 +1,26 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: catalog-service
+  r2dbc:
+    url: r2dbc:mariadb://127.0.0.1:3306/catalog_db
+    username: root
+    password: ""   # si root tiene clave, ponla aquí (sin comillas)
+logging:
+  level:
+    org.springframework.r2dbc: INFO
+    io.r2dbc.pool: INFO
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+        server:
+          error:
+            include-message: always
+            include-binding-errors: always
+
+
